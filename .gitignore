@@ -1,0 +1,5 @@
+c/acc_sil
+c/acc_sil.exe
+__pycache__/
+*.asv
+results/*.mat

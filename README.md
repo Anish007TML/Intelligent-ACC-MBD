@@ -198,8 +198,8 @@ main_acc
 
 ```bash
 cd c
-make                # or: gcc -O2 -std=c99 -o acc_sil acc_controller.c main.c -lm
-make test           # runs the C controller on the MATLAB test vectors
+make      
+make test     
 ```
 
 Then in MATLAB: `cd matlab; verify_c_vs_matlab`
@@ -214,45 +214,6 @@ Then in MATLAB: `cd matlab; verify_c_vs_matlab`
 3. Feed the inputs from `results/test_vectors_mpc.csv` using **From Workspace** blocks (columns 2 to 6, with column 1 as time). Log `u` with **To Workspace**.
 4. Compare the logged `u` with column 7 of the CSV. It should match MATLAB.
 5. With Embedded Coder you can then right-click the block and choose **C/C++ Code → Build This Subsystem** to auto-generate C.
-
-### Without MATLAB
-
-```bash
-cd tools/python_reference
-python make_results.py     # same simulation, figures and test vectors
-python verify_c.py         # checks the C output against the test vectors
-```
-
----
-
-## File map
-
-```
-matlab/
-  main_acc.m                 run everything
-  acc_params.m               every number in one place
-  radar_frame.m              77 GHz FMCW beat-signal simulation
-  range_doppler_map.m        windowed 2D FFT
-  radar_detect.m             nearest-target detection + interpolation
-  kalman_init.m, kalman_step.m
-  mode_logic.m               speed / spacing switching
-  mpc_model_step.m           3-state prediction model
-  mpc_init.m, mpc_step.m     constrained MPC
-  hildreth.m                 QP solver
-  pid_init.m, pid_step.m     PID baseline
-  scenario_step.m            lead and cut-in vehicles
-  road_grade_accel.m         5 % hill disturbance
-  run_sim.m                  closed-loop simulation
-  compute_metrics.m, plot_results.m
-  export_test_vectors.m, verify_c_vs_matlab.m
-  acc_controller_simulink.m  MATLAB Function block entry point
-c/
-  acc_controller.h/.c        C controller (Kalman + mode + MPC + PID)
-  main.c                     software-in-the-loop harness
-  Makefile
-results/                     figures, metrics, test vectors, C outputs
-tools/python_reference/      NumPy twin used to cross-check results
-```
 
 ## Assumptions and limitations
 

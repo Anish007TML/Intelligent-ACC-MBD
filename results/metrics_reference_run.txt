@@ -1,0 +1,17 @@
+Metric                                MPC        PID
+min_gap_m                          12.550     10.820
+min_time_gap_s                      0.815      0.771
+min_TTC_s                           3.743      3.534
+max_decel_mps2                     -2.822     -2.977
+max_accel_mps2                      1.539      1.514
+max_speed_mps                      20.011     20.282
+rms_jerk_mps3                       0.476      0.494
+spacing_err_rms_47_55s_m            0.106      1.624
+max_spacing_err_on_grade_m          1.534      3.859
+
+Radar range error RMS  : 0.463 m
+Kalman range error RMS : 0.085 m
+Radar velocity error RMS : 0.143 m/s
+Kalman velocity error RMS: 0.091 m/s
+Max QP iterations      : 300
+Steps needing the QP solver: 417 of 1700
